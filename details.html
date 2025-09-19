@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails des Réalisations - Brahim Ateliers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .logo-text {
+            color: #2c3e50;
+        }
+        
+        .logo-accent {
+            color: #3498db;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0 50px;
+        }
+        
+        .gallery-title {
+            font-size: 36px;
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .gallery-intro {
+            text-align: center;
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #6098d0 0%, #2070c1 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">Brahim</span>
+                <span class="logo-accent">Ateliers</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+            
+            <h2 class="gallery-title" id="gallery-title">Nos Réalisations</h2>
+            <p class="gallery-intro" id="gallery-intro">Découvrez nos créations en images</p>
+            
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Les images seront chargées dynamiquement par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Brahim Ateliers. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Récupérer la catégorie depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            
+            // Définir les données pour chaque catégorie
+            const categories = {
+                ridaux: {
+                    title: "Rideaux Aluminium",
+                    description: "Découvrez nos réalisations de rideaux en aluminium sur mesure",
+                    images: [
+                        { src: "rid1.jpeg", caption: "Rideau aluminium moderne" },
+                        { src: "rid2.jpeg", caption: "Rideau aluminium design" },
+                        { src: "rid3.jpeg", caption: "Rideau aluminium avec motorisation" },
+                        { src: "rid4.jpeg", caption: "Rideau aluminium pour véranda" },
+                        { src: "rid5.jpeg", caption: "Rideaux avec moteur aluminium" },
+                        { src: "rid6.jpeg", caption: "Rideau aluminium pour terrasse" }
+                    ]
+                },
+                cuisines: {
+                    title: "Cuisines Aluminium",
+                    description: "Découvrez nos réalisations de cuisines en aluminium sur mesure",
+                    images: [
+                        { src: "cuisine1.jpg", caption: "Cuisine moderne avec îlot central" },
+                        { src: "cuisine2.jpg", caption: "Cuisine équipée avec rangements intégrés" },
+                        { src: "cuisine3.jpeg", caption: "Cuisine design avec finition premium" },
+                        { src: "cuisine4.jpeg", caption: "Cuisine professionnelle en aluminium" }
+                    ]
+                },
+
+                portes: {
+                    title: "Portes & Fenêtres",
+                    description: "Nos réalisations de portes et fenêtres en aluminium",
+                    images: [
+                        { src: "port1.jpeg", caption: "Porte d'entrée aluminium sécurisée" },
+                        { src: "port2.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port3.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port4.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port5.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port6.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port7.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port8.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port9.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port10.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port11.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port12.jpeg", caption: "Baie vitrée coulissante aluminium" },
+                        { src: "port13.jpeg", caption: "Fenêtre moderne à double vitrage" },
+                        { src: "p1.jpg", caption: "Porte d'entrée aluminium sécurisée" },
+                                                { src: "p2.jpg", caption: "Porte d'entrée aluminium sécurisée" },
+
+                                                                        { src: "p3.jpg", caption: "Porte d'entrée aluminium sécurisée" },
+
+                      
+                        
+                        { src: "fen1.jpeg", caption: "Fenêtre moderne à double vitrage" },
+                        { src: "fen2.jpeg", caption: "Fenêtre moderne à double vitrage" },
+                        { src: "fen3.jpeg", caption: "Fenêtre moderne à double vitrage" },
+                        { src: "fen4.jpeg", caption: "Fenêtre moderne à double vitrage" },
+                        { src: "fen5.jpg", caption: "Fenêtre moderne à double vitrage" },
+                                                { src: "f1.jpg", caption: "Fenêtre moderne à double vitrage" },
+
+                        
+
+                    ]
+                },
+                bureaux: {
+                    title: "Bureaux Professionnels",
+                    description: "Nos aménagements de bureaux en aluminium",
+                    images: [
+                        { src: "bur1.jpeg", caption: "Bureau directeur avec structure aluminium" },
+                        { src: "bur2.jpeg", caption: "Espace open-space avec séparations aluminium" },
+                        { src: "bur3.jpeg", caption: "Bureau design avec rangements intégrés" },
+                        { src: "bur4.jpeg", caption: "Salle de réunion équipée" },
+                        { src: "bur5.jpeg", caption: "Salle de réunion équipée" },
+                        { src: "bu6.jpeg", caption: "Salle de réunion équipée" },
+                        { src: "bur7.jpeg", caption: "Salle de réunion équipée" }
+                    ]
+                },
+                rangements: {
+                    title: "Rangements & Dressings",
+                    description: "Nos solutions de rangement sur mesure en aluminium",
+                    images: [
+                        { src: "ran.jpeg", caption: "Dressing modulable Mario" },
+                        { src: "ran1.jpeg", caption: "Rangement intégré avec portes coulissantes" },
+                        { src: "ran2.jpeg", caption: "Dressing sur mesure avec éclairage LED" },
+                        { src: "ran3.jpeg", caption: "Systeme de rangement modulable" },
+                        { src: "ran4.jpeg", caption: "Systeme de rangement modulable" },
+                        { src: "ran5.jpeg", caption: "Systeme de rangement modulable" }
+                    ]
+                },
+                escaliers: {
+                    title: "Escaliers Aluminium & Inox",
+                    description: "Nos réalisations d'escaliers design",
+                    images: [
+                        { src: "es1.jpeg", caption: "Escalier hélicoïdal en aluminium" },
+                        { src: "es2.jpeg", caption: "Escalier contemporain avec structure inox" },
+                        { src: "es3.jpeg", caption: "Escalier design avec garde-corps verre" },
+                        { src: "es4.jpeg", caption: "Escalier sur mesure avec éclairage intégré" },
+                        { src: "es.jpeg", caption: "Escalier sur mesure avec éclairage intégré" },
+                        { src: "es5.jpg", caption: "Escalier sur mesure avec éclairage intégré" }
+                    ]
+                },
+                sdb: {
+                    title: "Salles de Bain",
+                    description: "Nos aménagements de salles de bain avec aluminium",
+                    images: [
+                        { src: "d1.jpeg", caption: "Salle de bain moderne avec séparation aluminium" },
+                        { src: "d2.jpeg", caption: "Meuble vasque aluminium étanche" },
+                        { src: "d3.jpg", caption: "Douche à l'italienne avec paroi aluminium" },
+                        
+                    ]
+                }
+            };
+            
+            // Afficher les images de la catégorie sélectionnée
+            if (category && categories[category]) {
+                const categoryData = categories[category];
+                document.getElementById('gallery-title').textContent = categoryData.title;
+                document.getElementById('gallery-intro').textContent = categoryData.description;
+                
+                const galleryGrid = document.getElementById('gallery-grid');
+                galleryGrid.innerHTML = '';
+                
+                categoryData.images.forEach(image => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'gallery-item';
+                    
+                    galleryItem.innerHTML = `
+                        <img src="${image.src}" alt="${image.caption}">
+                        <div class="gallery-caption">${image.caption}</div>
+                    `;
+                    
+                    galleryGrid.appendChild(galleryItem);
+                });
+            } else {
+                // Catégorie non trouvée
+                document.getElementById('gallery-title').textContent = "Catégorie non trouvée";
+                document.getElementById('gallery-intro').textContent = "La catégorie demandée n'existe pas.";
+            }
+        });
+    </script>
+</body>
+</html>
